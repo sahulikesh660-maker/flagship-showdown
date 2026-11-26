@@ -1,0 +1,41 @@
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v3.py --clip 0.0 7.5 --scale 1.0 --out out/chunk_0.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s ...
+frame 0/225 0.7s
+frame 150/225 27.1s
+done in 54.9s -> out/chunk_0.mp4 (4667259 bytes, exit 0)
+CHUNK 1/6 done in 56s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v3.py --clip 7.5 15.5 --scale 1.0 --out out/chunk_1.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s ...
+frame 0/240 1.1s
+frame 150/240 31.5s
+done in 56.2s -> out/chunk_1.mp4 (4779649 bytes, exit 0)
+CHUNK 2/6 done in 114s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v3.py --clip 15.5 23.5 --scale 1.0 --out out/chunk_2.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s ...
+frame 0/240 0.8s
+frame 150/240 26.6s
+done in 50.0s -> out/chunk_2.mp4 (5159543 bytes, exit 0)
+CHUNK 3/6 done in 165s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v3.py --clip 23.5 31.5 --scale 1.0 --out out/chunk_3.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s ...
+frame 0/240 0.8s
+frame 150/240 27.3s
+done in 51.3s -> out/chunk_3.mp4 (5269472 bytes, exit 0)
+CHUNK 4/6 done in 217s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v3.py --clip 31.5 39.5 --scale 1.0 --out out/chunk_4.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s ...
+frame 0/240 0.7s
+frame 150/240 29.3s
+done in 57.1s -> out/chunk_4.mp4 (5483674 bytes, exit 0)
+CHUNK 5/6 done in 276s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v3.py --clip 39.5 48.0 --scale 1.0 --out out/chunk_5.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s ...
+frame 0/255 0.7s
+frame 150/255 27.8s
+done in 51.1s -> out/chunk_5.mp4 (5281808 bytes, exit 0)
+CHUNK 6/6 done in 328s
+RUN ffmpeg -y -hide_banner -loglevel warning -f concat -safe 0 -i out/concat.txt -c copy out/video_only.mp4
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v3.py --mux out/video_only.mp4 --out out/raw_final.mp4
+mux exit 0
+RUN ffmpeg -y -hide_banner -loglevel warning -i out/raw_final.mp4 -c:v libx264 -preset medium -crf 24 -pix_fmt yuv420p -c:a copy out/flagship-showdown-v3.mp4
+BUILD COMPLETE in 520s
