@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: var(--color-ground); font-family: var(--font-body); }
+    .bg { position: absolute; inset: 0; background: var(--color-ground); }
+    .glow { position: absolute; left: 140px; right: 140px; top: 700px; height: 1500px;
+      background: radial-gradient(circle at 50% 45%, rgba(47,128,255,0.13) 0%, rgba(5,6,11,0) 70%); }
+    .camera { position: absolute; inset: 0; perspective: 1400px; transform-style: preserve-3d; }
+    .board { position: absolute; left: 110px; top: 800px; width: 1220px; height: 1420px;
+      border-radius: 48px; transform-style: preserve-3d;
+      background: linear-gradient(145deg, rgba(20,27,44,0.86), rgba(7,10,18,0.92));
+      border: 2px solid rgba(199,208,220,0.35);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.65), inset 0 0 0 8px rgba(255,255,255,0.03); }
+    .row { position: absolute; left: 36px; right: 36px; height: 168px; border-radius: 24px;
+      background: linear-gradient(90deg, rgba(199,208,220,0.07), rgba(199,208,220,0.02));
+      border-bottom: 1px solid rgba(199,208,220,0.12); }
+    #vrow-0 { top: 90px; } #vrow-1 { top: 282px; } #vrow-2 { top: 474px; }
+    #vrow-3 { top: 666px; } #vrow-4 { top: 858px; } #vrow-5 { top: 1050px; }
+    .cat { position: absolute; left: 30px; top: 56px; font-family: var(--font-display);
+      font-weight: 900; font-size: 42px; letter-spacing: -0.01em; color: var(--color-ink); }
+    .match { position: absolute; right: 24px; top: 54px; display: flex; align-items: center; gap: 18px; }
+    .chip { font-size: 26px; font-weight: 700; letter-spacing: 0.1em; padding: 12px 20px;
+      border-radius: 16px; border: 1px solid rgba(199,208,220,0.35); color: var(--color-silver); }
+    .chip-a { border-color: rgba(47,128,255,0.7); color: #bcd8ff; }
+    .chip-b { border-color: rgba(255,122,26,0.7); color: #ffcfaa; }
+    .vs { font-size: 22px; font-weight: 700; letter-spacing: 0.16em; color: rgba(199,208,220,0.6); }
+    .win { position: absolute; right: 24px; top: 8px; font-size: 22px; font-weight: 700;
+      letter-spacing: 0.14em; color: var(--color-blue); opacity: 0; }
+    .scan { position: absolute; left: 0; right: 0; top: 0; height: 6px;
+      background: linear-gradient(90deg, rgba(47,128,255,0), rgba(47,128,255,0.9), rgba(47,128,255,0)); }
+    .verdict-note { margin-top: 14px; font-size: 26px; font-weight: 500; color: var(--color-silver); }
+    .source { margin-top: 12px; font-size: 30px; font-weight: 500; letter-spacing: 0.04em; color: #9aa7b8; }
+    .copy { position: absolute; left: 160px; right: 160px; top: 320px; text-align: center; }
+    #verdict-title { font-family: var(--font-display); font-weight: 900; font-size: 104px;
+      letter-spacing: -0.02em; color: var(--color-ink); text-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    #verdict-tag { margin-top: 14px; font-size: 30px; font-weight: 700; letter-spacing: 0.3em; color: var(--color-blue); }
+    .vignette { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(5,6,11,0) 54%, rgba(5,6,11,0.82) 100%); }
+  </style>
+  <div
+    id="root"
+    data-composition-id="verdict"
+    data-width="1440"
+    data-height="2560"
+    data-composition-variables='[
+      {"id":"verdict-title","type":"string","label":"Title","default":"THE VERDICT"},
+      {"id":"verdict-tag","type":"string","label":"Tag","default":"SIX CATEGORIES"},
+      {"id":"verdict-cat-0","type":"string","label":"Category 1","default":"CAMERA"},
+      {"id":"verdict-cat-1","type":"string","label":"Category 2","default":"VIDEO"},
+      {"id":"verdict-cat-2","type":"string","label":"Category 3","default":"PERFORMANCE"},
+      {"id":"verdict-cat-3","type":"string","label":"Category 4","default":"BATTERY"},
+      {"id":"verdict-cat-4","type":"string","label":"Category 5","default":"DISPLAY"},
+      {"id":"verdict-cat-5","type":"string","label":"Category 6","default":"VALUE FOR MONEY"},
+      {"id":"verdict-brand-a","type":"string","label":"Brand A","default":"IPHONE"},
+      {"id":"verdict-brand-b","type":"string","label":"Brand B","default":"OPPO"},
+      {"id":"verdict-winner-0","type":"string","label":"Winner 1","default":"OPPO"},
+      {"id":"verdict-winner-1","type":"string","label":"Winner 2","default":"APPLE"},
+      {"id":"verdict-winner-2","type":"string","label":"Winner 3","default":"SPLIT"},
+      {"id":"verdict-winner-3","type":"string","label":"Winner 4","default":"OPPO"},
+      {"id":"verdict-winner-4","type":"string","label":"Winner 5","default":"OPPO"},
+      {"id":"verdict-winner-5","type":"string","label":"Winner 6","default":"APPLE"}
+    ]'
+  >
+    <div id="verdict-bg" class="clip" data-start="0" data-duration="8" data-track-index="0"><div class="bg"></div><div class="glow"></div></div>
+
+    <div id="verdict-world" class="clip" data-start="0" data-duration="8" data-track-index="1" data-layout-ignore>
+      <div id="verdict-camera" class="camera">
+        <div id="verdict-board" class="board">
+          <div id="vrow-0" class="row"><div class="cat" data-var-text="verdict-cat-0">CAMERA</div>
+            <div class="match"><span class="chip chip-a" data-var-text="verdict-brand-a">IPHONE</span><span class="vs">VS</span><span class="chip chip-b" data-var-text="verdict-brand-b">OPPO</span></div>
+            <div class="win" id="verdict-winner-0" data-var-text="verdict-winner-0">OPPO</div></div>
+          <div id="vrow-1" class="row"><div class="cat" data-var-text="verdict-cat-1">VIDEO</div>
+            <div class="match"><span class="chip chip-a" data-var-text="verdict-brand-a">IPHONE</span><span class="vs">VS</span><span class="chip chip-b" data-var-text="verdict-brand-b">OPPO</span></div>
+            <div class="win" id="verdict-winner-1" data-var-text="verdict-winner-1">APPLE</div></div>
+          <div id="vrow-2" class="row"><div class="cat" data-var-text="verdict-cat-2">PERFORMANCE</div>
+            <div class="match"><span class="chip chip-a" data-var-text="verdict-brand-a">IPHONE</span><span class="vs">VS</span><span class="chip chip-b" data-var-text="verdict-brand-b">OPPO</span></div>
+            <div class="win" id="verdict-winner-2" data-var-text="verdict-winner-2">SPLIT</div></div>
+          <div id="vrow-3" class="row"><div class="cat" data-var-text="verdict-cat-3">BATTERY</div>
+            <div class="match"><span class="chip chip-a" data-var-text="verdict-brand-a">IPHONE</span><span class="vs">VS</span><span class="chip chip-b" data-var-text="verdict-brand-b">OPPO</span></div>
+            <div class="win" id="verdict-winner-3" data-var-text="verdict-winner-3">OPPO</div></div>
+          <div id="vrow-4" class="row"><div class="cat" data-var-text="verdict-cat-4">DISPLAY</div>
+            <div class="match"><span class="chip chip-a" data-var-text="verdict-brand-a">IPHONE</span><span class="vs">VS</span><span class="chip chip-b" data-var-text="verdict-brand-b">OPPO</span></div>
+            <div class="win" id="verdict-winner-4" data-var-text="verdict-winner-4">OPPO</div></div>
+          <div id="vrow-5" class="row"><div class="cat" data-var-text="verdict-cat-5">VALUE FOR MONEY</div>
+            <div class="match"><span class="chip chip-a" data-var-text="verdict-brand-a">IPHONE</span><span class="vs">VS</span><span class="chip chip-b" data-var-text="verdict-brand-b">OPPO</span></div>
+            <div class="win" id="verdict-winner-5" data-var-text="verdict-winner-5">APPLE</div></div>
+          <div id="verdict-scan" class="scan"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="verdict-copy" class="clip" data-start="0" data-duration="8" data-track-index="2">
+      <div class="vignette" data-layout-ignore></div>
+      <div class="copy">
+        <div id="verdict-title" data-var-text="verdict-title">THE VERDICT</div>
+        <div id="verdict-tag" data-var-text="verdict-tag">SIX CATEGORIES</div>
+        <div id="verdict-note" class="verdict-note">*pro workflow, no head-to-head video test</div>
+        <div id="verdict-sources" class="source">Sources: Apple India / OPPO India / 91mobiles · 26.11.26</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous 3D board drift.
+      tl.fromTo("#verdict-camera", { x: -40, y: 20, rotationY: -7, z: -300, scale: 0.95 },
+        { x: 40, y: -16, rotationY: 7, z: 320, scale: 1.06, duration: 8, ease: "power2.inOut" }, 0);
+      tl.fromTo("#verdict-board", { rotationY: -16, rotationX: 8, scale: 0.78, opacity: 0 },
+        { rotationY: 0, rotationX: 0, scale: 1, opacity: 1, duration: 0.8, ease: "expo.out" }, 0);
+
+      // Six categories assemble one by one out of depth.
+      for (let i = 0; i < 6; i++) {
+        const at = 0.8 + i * 1.05;
+        tl.fromTo("#vrow-" + i, { x: -90, z: -560, rotationY: -20, opacity: 0 },
+          { x: 0, z: 0, rotationY: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, at);
+      }
+
+      const winnerTimes = [1.25, 2.3, 3.35, 4.4, 5.45, 6.5];
+      winnerTimes.forEach(function (at, i) {
+        tl.fromTo("#verdict-winner-" + i, { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.34, ease: "back.out(1.4)" }, at);
+      });
+      tl.fromTo("#verdict-note", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.45);
+
+      // One scan sweep down the board.
+      tl.fromTo("#verdict-scan", { y: 0, opacity: 0 },
+        { y: 1300, opacity: 1, duration: 1.4, ease: "power2.inOut" }, 0.6);
+      tl.to("#verdict-scan", { opacity: 0, duration: 0.3, ease: "power2.in" }, 2.0);
+
+      tl.fromTo("#verdict-title", { opacity: 0, filter: "blur(9px)", scale: 1.06 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "power4.out" }, 0);
+      tl.fromTo("#verdict-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 0.2);
+      tl.to(["#verdict-title", "#verdict-tag", "#verdict-note", "#verdict-sources"], { opacity: 0, filter: "blur(8px)", duration: 0.24, ease: "power3.in" }, 7.5);
+
+      // Rows collapse into the two hero phones of the final scene.
+      tl.to(".row", { scaleX: 0.05, opacity: 0, duration: 0.45, stagger: 0.04, ease: "power3.in" }, 7.45);
+      tl.to("#verdict-board", { scale: 1.5, opacity: 0, duration: 0.45, ease: "power3.in" }, 7.5);
+
+      window.__timelines["verdict"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,136 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: var(--color-ground); font-family: var(--font-body); }
+    .bg { position: absolute; inset: 0; background: var(--color-ground); }
+    .chip-glow { position: absolute; left: 220px; right: 220px; top: 820px; height: 1000px;
+      background: radial-gradient(circle at 50% 50%, rgba(47,128,255,0.16) 0%, rgba(47,128,255,0.04) 45%, rgba(5,6,11,0) 72%); }
+    .camera { position: absolute; inset: 0; perspective: 1400px; transform-style: preserve-3d; }
+    .chip { position: absolute; left: 590px; top: 1100px; width: 260px; height: 260px;
+      transform-style: preserve-3d; }
+    .die { position: absolute; inset: 0; border-radius: 28px;
+      background: linear-gradient(135deg, #f5f8ff 0%, #8c97a6 38%, #e8eef7 55%, #5a6573 78%, #d6dee9 100%);
+      box-shadow: 0 24px 40px rgba(0,0,0,0.55), inset 0 0 0 3px rgba(255,255,255,0.3); }
+    .core { position: absolute; left: 52px; top: 52px; width: 156px; height: 156px; border-radius: 16px;
+      background: radial-gradient(circle at 42% 36%, #9cc4ff 0%, #2f80ff 45%, #0b1c3a 100%);
+      box-shadow: inset 0 0 0 2px rgba(199,208,220,0.6), 0 0 40px rgba(47,128,255,0.45); }
+    .core-line { position: absolute; height: 2px; background: rgba(255,255,255,0.35); left: 24px; }
+    .core-line:nth-child(1) { top: 46px; width: 108px; }
+    .core-line:nth-child(2) { top: 78px; width: 108px; }
+    .core-line:nth-child(3) { top: 110px; width: 108px; }
+    .trace { position: absolute; height: 3px; width: 120px; background: linear-gradient(90deg, rgba(199,208,220,0.9), rgba(199,208,220,0));
+      transform-origin: left center; }
+    #trace-0 { left: -110px; top: 40px; }
+    #trace-1 { left: -110px; top: 110px; }
+    #trace-2 { left: -110px; top: 180px; }
+    #trace-3 { left: 250px; top: 40px; transform-origin: right center; }
+    #trace-4 { left: 250px; top: 110px; transform-origin: right center; }
+    #trace-5 { left: 250px; top: 180px; transform-origin: right center; }
+    .bars { position: absolute; left: 160px; right: 160px; top: 1660px; }
+    .bar-row { margin-bottom: 46px; }
+    .bar-label { font-size: 28px; font-weight: 700; letter-spacing: 0.18em; color: var(--color-silver); margin-bottom: 14px; }
+    .bar-track { position: absolute; left: 0; right: 0; height: 18px; border-radius: 10px; background: rgba(199,208,220,0.14); }
+    .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 10px;
+      transform-origin: left center; }
+    #perf-bar-a { background: linear-gradient(90deg, #2f80ff, #9cc4ff); }
+    #perf-bar-b { background: linear-gradient(90deg, #ff7a1a, #ffc48f); }
+    .bar-track { position: relative; }
+    .meters { position: absolute; left: 160px; right: 160px; top: 2040px; display: flex; gap: 12px; }
+    .tick { flex: 1; height: 12px; border-radius: 4px; background: rgba(47,128,255,0.85); }
+    .copy { position: absolute; left: 160px; right: 160px; top: 320px; text-align: center; }
+    .source { margin-top: 16px; font-size: 30px; font-weight: 500; letter-spacing: 0.06em; color: #9aa7b8; }
+    #perf-title { font-family: var(--font-display); font-weight: 900; font-size: 100px;
+      letter-spacing: -0.02em; color: var(--color-ink); text-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    #perf-sub { margin-top: 18px; font-size: 30px; font-weight: 700; letter-spacing: 0.3em; color: var(--color-blue); }
+    .vignette { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(5,6,11,0) 54%, rgba(5,6,11,0.82) 100%); }
+  </style>
+  <div
+    id="root"
+    data-composition-id="performance"
+    data-width="1440"
+    data-height="2560"
+    data-composition-variables='[
+      {"id":"perf-title","type":"string","label":"Title","default":"POWER VS POWER"},
+      {"id":"perf-sub","type":"string","label":"Subline","default":"A20 PRO vs DIMENSITY 9600 PRO"},
+      {"id":"perf-label-a","type":"string","label":"Left bar label","default":"APPLE · GEEKbench CPU LEAD"},
+      {"id":"perf-label-b","type":"string","label":"Right bar label","default":"OPPO · AnTuTu LEAD"}
+    ]'
+  >
+    <div id="perf-bg" class="clip" data-start="0" data-duration="5" data-track-index="0">
+      <div class="bg"></div><div class="chip-glow"></div>
+    </div>
+
+    <div id="perf-world" class="clip" data-start="0" data-duration="5" data-track-index="1" data-layout-ignore>
+      <div id="perf-camera" class="camera">
+        <div id="perf-chip" class="chip">
+          <div class="die"></div>
+          <div class="core"><div class="core-line"></div><div class="core-line"></div><div class="core-line"></div></div>
+          <div class="trace" id="trace-0"></div><div class="trace" id="trace-1"></div><div class="trace" id="trace-2"></div>
+          <div class="trace" id="trace-3"></div><div class="trace" id="trace-4"></div><div class="trace" id="trace-5"></div>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bar-label" data-var-text="perf-label-a">APPLE · GEEKbench CPU LEAD</div>
+          <div class="bar-track"><div id="perf-bar-a" class="bar-fill"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label" data-var-text="perf-label-b">OPPO · AnTuTu LEAD</div>
+          <div class="bar-track"><div id="perf-bar-b" class="bar-fill"></div></div>
+        </div>
+      </div>
+      <div class="meters" id="perf-meters">
+        <div class="tick"></div><div class="tick"></div><div class="tick"></div><div class="tick"></div>
+        <div class="tick"></div><div class="tick"></div><div class="tick"></div><div class="tick"></div>
+        <div class="tick"></div><div class="tick"></div><div class="tick"></div><div class="tick"></div>
+      </div>
+    </div>
+
+    <div id="perf-copy" class="clip" data-start="0" data-duration="5" data-track-index="2">
+      <div class="vignette" data-layout-ignore></div>
+      <div class="copy">
+        <div id="perf-title" data-var-text="perf-title">POWER VS POWER</div>
+        <div id="perf-sub" data-var-text="perf-sub">A20 PRO vs DIMENSITY 9600 PRO</div>
+        <div id="perf-source" class="source">91mobiles · 26.11.26</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous dive into the chip environment.
+      tl.fromTo("#perf-camera", { x: -50, y: 30, rotationX: 8, rotationY: -6, z: -420, scale: 0.92 },
+        { x: 50, y: -24, rotationX: -5, rotationY: 5, z: 560, scale: 1.14, duration: 5, ease: "power2.inOut" }, 0);
+      tl.fromTo("#perf-chip", { rotationZ: -10, rotationY: -22, scale: 0.6 },
+        { rotationZ: 6, rotationY: 18, scale: 2.1, duration: 3.4, ease: "power2.inOut" }, 0);
+
+      // Circuit traces draw, core ignites.
+      gsap.utils.toArray("#perf-chip .trace").forEach(function (el, i) {
+        tl.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.2 + i * 0.06);
+      });
+      tl.fromTo("#perf-chip .core", { scale: 0.4, opacity: 0.4 },
+        { scale: 1.1, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.35);
+
+      // Comparison bars grow to a neutral full state (no figures asserted in phase 1).
+      tl.fromTo("#perf-bar-a", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power3.out" }, 1.0);
+      tl.fromTo("#perf-bar-b", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power3.out" }, 1.14);
+      tl.fromTo("#perf-meters .tick", { scaleY: 0.2, opacity: 0.15 },
+        { scaleY: 1, opacity: 1, duration: 0.4, stagger: 0.05, ease: "expo.out" }, 1.4);
+
+      // Title: vertical scale reveal, then dead still, then out.
+      tl.fromTo("#perf-title", { opacity: 0, scaleY: 0.35, filter: "blur(6px)" },
+        { opacity: 1, scaleY: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0);
+      tl.fromTo("#perf-sub", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.28, ease: "power4.out" }, 0.22);
+      tl.to(["#perf-title", "#perf-sub", "#perf-source"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 4.5);
+
+      // Chip core swells into the next world's battery gauge.
+      tl.to("#perf-chip .core", { scale: 1.9, opacity: 0, duration: 0.5, ease: "power3.in" }, 4.45);
+      tl.to(["#perf-bar-a", "#perf-bar-b", ".meters"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.5);
+
+      window.__timelines["performance"] = tl;
+    })();
+  </script>
+</template>

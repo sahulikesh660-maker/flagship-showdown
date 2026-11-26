@@ -1,0 +1,6 @@
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt ...
+frame 0/1440  0.5s elapsed
+frame 150/1440  79.0s elapsed
+frame 300/1440  133.8s elapsed
+frame 450/1440  190.8s elapsed
+frame 600/1440  243.1s elapsed

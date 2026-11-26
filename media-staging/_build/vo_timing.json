@@ -1,0 +1,68 @@
+{
+  "voice": "hi-IN-MadhurNeural (edge-tts, no sign-in)",
+  "rate": "+24%",
+  "pitch": "+5Hz",
+  "total_duration_s": 49.36,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "200MP vs iPhone! Camera king kaun?",
+      "start_s": 0.0,
+      "end_s": 4.22
+    },
+    {
+      "id": "setup",
+      "text": "Dono flagship. Dono statement. Ab comparison shuru.",
+      "start_s": 4.37,
+      "end_s": 9.51
+    },
+    {
+      "id": "camera",
+      "text": "Camera: official figures, sensor aur processing. Low light yahi asli test hai.",
+      "start_s": 9.79,
+      "end_s": 16.22
+    },
+    {
+      "id": "gaming",
+      "text": "Gaming: high refresh, powerful chip, aur cooling. Stable speed?",
+      "start_s": 16.5,
+      "end_s": 21.54
+    },
+    {
+      "id": "battery",
+      "text": "Battery: official capacity aur fast charging. Numbers official, verdict practical.",
+      "start_s": 21.82,
+      "end_s": 28.13
+    },
+    {
+      "id": "display",
+      "text": "Display: crisp, bright, buttery smooth.",
+      "start_s": 28.41,
+      "end_s": 31.34
+    },
+    {
+      "id": "features",
+      "text": "Features: AI tools, updates, aur ecosystem. Chhoti cheezein, bada farq.",
+      "start_s": 31.62,
+      "end_s": 37.57
+    },
+    {
+      "id": "value",
+      "text": "Ab asli sawaal: itne paise dena worth it hai?",
+      "start_s": 37.85,
+      "end_s": 41.65
+    },
+    {
+      "id": "verdict",
+      "text": "Value? Aapka budget, aapka use.",
+      "start_s": 41.93,
+      "end_s": 45.45
+    },
+    {
+      "id": "close",
+      "text": "A ya B? Comment karo aur follow karo.",
+      "start_s": 45.73,
+      "end_s": 49.36
+    }
+  ]
+}

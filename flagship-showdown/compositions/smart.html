@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: var(--color-ground); font-family: var(--font-body); }
+    .bg { position: absolute; inset: 0; background: var(--color-ground); }
+    .glow { position: absolute; left: 160px; right: 160px; top: 900px; height: 1100px;
+      background: radial-gradient(circle at 50% 50%, rgba(47,128,255,0.13) 0%, rgba(5,6,11,0) 70%); }
+    .camera { position: absolute; inset: 0; perspective: 1400px; transform-style: preserve-3d; }
+    .panel { position: absolute; border-radius: 40px; overflow: hidden; transform-style: preserve-3d;
+      background: linear-gradient(150deg, rgba(19,26,45,0.96) 0%, rgba(9,13,24,0.96) 100%);
+      border: 2px solid rgba(199,208,220,0.32);
+      box-shadow: 0 26px 50px rgba(0,0,0,0.6), inset 0 0 0 6px rgba(255,255,255,0.03); }
+    #smart-panel-a { left: 100px; top: 1140px; width: 560px; height: 560px; }
+    #smart-panel-b { left: 320px; top: 900px; width: 800px; height: 760px; }
+    #smart-panel-c { left: 780px; top: 1140px; width: 560px; height: 560px; }
+    .panel-top { position: absolute; left: 28px; right: 28px; top: 26px; display: flex; align-items: center; gap: 14px; }
+    .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--color-blue); }
+    .panel-title { font-size: 24px; font-weight: 700; letter-spacing: 0.2em; color: var(--color-silver); }
+    .rows { position: absolute; left: 28px; right: 28px; top: 92px; }
+    .row { position: relative; height: 56px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; }
+    .line { position: absolute; left: 0; top: 24px; height: 8px; border-radius: 4px;
+      background: linear-gradient(90deg, rgba(199,208,220,0.75), rgba(199,208,220,0.12)); transform-origin: left center; }
+    .tog { position: absolute; right: 0; top: 14px; width: 54px; height: 28px; border-radius: 14px;
+      background: rgba(47,128,255,0.35); border: 1px solid rgba(156,196,255,0.5); }
+    .roll { position: absolute; left: 0; right: 0; top: 300px; height: 90px; overflow: hidden; }
+    #smart-roll-track { position: absolute; left: 0; right: 0; top: 0; }
+    .roll-word { height: 90px; line-height: 90px; text-align: center; font-family: var(--font-display);
+      font-weight: 900; font-size: 54px; letter-spacing: -0.01em; color: var(--color-ink); }
+    .roll-word:nth-child(2) { color: var(--color-blue); }
+    .roll-word:nth-child(3) { color: var(--color-orange); }
+    .copy { position: absolute; left: 160px; right: 160px; top: 300px; text-align: center; }
+    .source { margin-top: 16px; font-size: 30px; font-weight: 500; letter-spacing: 0.06em; color: #9aa7b8; }
+    #smart-title { font-family: var(--font-display); font-weight: 900; font-size: 82px;
+      letter-spacing: -0.02em; color: var(--color-ink); text-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    #smart-word { display: inline-block; }
+    .vignette { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(5,6,11,0) 54%, rgba(5,6,11,0.82) 100%); }
+  </style>
+  <div
+    id="root"
+    data-composition-id="smart"
+    data-width="1440"
+    data-height="2560"
+    data-composition-variables='[
+      {"id":"smart-line-1","type":"string","label":"Headline part 1","default":"iOS 27 · SIRI AI"},
+      {"id":"smart-line-2","type":"string","label":"Headline part 2","default":"ColorOS 17 · AI MIND PILOT"},
+      {"id":"smart-roll-1","type":"string","label":"Roll word 1","default":"CAMERA"},
+      {"id":"smart-roll-2","type":"string","label":"Roll word 2","default":"BATTERY"},
+      {"id":"smart-roll-3","type":"string","label":"Roll word 3","default":"AI"}
+    ]'
+  >
+    <div id="smart-bg" class="clip" data-start="0" data-duration="7" data-track-index="0"><div class="bg"></div><div class="glow"></div></div>
+
+    <div id="smart-world" class="clip" data-start="0" data-duration="7" data-track-index="1" data-layout-ignore>
+      <div id="smart-camera" class="camera">
+        <div class="panel" id="smart-panel-a">
+          <div class="panel-top"><span class="dot"></span><span class="panel-title">PANEL A</span></div>
+          <div class="rows">
+            <div class="row"><span class="line" style="width:60%"></span><span class="tog"></span></div>
+            <div class="row"><span class="line" style="width:78%"></span><span class="tog"></span></div>
+            <div class="row"><span class="line" style="width:52%"></span><span class="tog"></span></div>
+            <div class="row"><span class="line" style="width:68%"></span><span class="tog"></span></div>
+          </div>
+        </div>
+        <div class="panel" id="smart-panel-b">
+          <div class="panel-top"><span class="dot"></span><span class="panel-title">PANEL B</span></div>
+          <div class="roll"><div id="smart-roll-track">
+            <div class="roll-word" data-var-text="smart-roll-1">CAMERA</div>
+            <div class="roll-word" data-var-text="smart-roll-2">BATTERY</div>
+            <div class="roll-word" data-var-text="smart-roll-3">AI</div>
+          </div></div>
+          <div class="rows" style="top:430px">
+            <div class="row"><span class="line" style="width:82%"></span><span class="tog"></span></div>
+            <div class="row"><span class="line" style="width:64%"></span><span class="tog"></span></div>
+            <div class="row"><span class="line" style="width:90%"></span><span class="tog"></span></div>
+          </div>
+        </div>
+        <div class="panel" id="smart-panel-c">
+          <div class="panel-top"><span class="dot"></span><span class="panel-title">PANEL C</span></div>
+          <div class="rows">
+            <div class="row"><span class="line" style="width:70%"></span><span class="tog"></span></div>
+            <div class="row"><span class="line" style="width:56%"></span><span class="tog"></span></div>
+            <div class="row"><span class="line" style="width:80%"></span><span class="tog"></span></div>
+            <div class="row"><span class="line" style="width:62%"></span><span class="tog"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="smart-copy" class="clip" data-start="0" data-duration="7" data-track-index="2">
+      <div class="vignette" data-layout-ignore></div>
+      <div class="copy">
+        <div id="smart-title"><span id="smart-line-1" data-var-text="smart-line-1">iOS 27 · SIRI AI</span><br /><span id="smart-line-2" data-var-text="smart-line-2">ColorOS 17 · AI MIND PILOT</span></div>
+        <div id="smart-source" class="source">Apple India / OPPO India · 26.11.26</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous orbital camera through the panel space.
+      tl.fromTo("#smart-camera", { x: -64, y: 22, rotationY: -9, z: -380, scale: 0.94 },
+        { x: 64, y: -20, rotationY: 9, z: 360, scale: 1.08, duration: 7, ease: "power2.inOut" }, 0);
+
+      // Three abstract panels assemble out of depth.
+      tl.fromTo("#smart-panel-b", { z: -900, rotationY: -22, opacity: 0, y: 80 },
+        { z: 0, rotationY: 0, opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 0.2);
+      tl.fromTo("#smart-panel-a", { z: -700, rotationY: 26, x: -160, opacity: 0 },
+        { z: -160, rotationY: 12, x: 0, opacity: 0.9, duration: 0.7, ease: "expo.out" }, 0.55);
+      tl.fromTo("#smart-panel-c", { z: -700, rotationY: -26, x: 160, opacity: 0 },
+        { z: -160, rotationY: -12, x: 0, opacity: 0.9, duration: 0.7, ease: "expo.out" }, 0.7);
+
+      // Abstract UI rows fill, staggered.
+      gsap.utils.toArray("#smart-world .line").forEach(function (el, i) {
+        tl.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 1.1 + i * 0.08);
+      });
+
+      // Slot roll through three generic option words, then settle.
+      tl.fromTo("#smart-roll-track", { y: 0 },
+        { y: -90, duration: 0.18, ease: "power2.inOut" }, 3.0);
+      tl.to("#smart-roll-track", { y: -180, duration: 0.18, ease: "power2.inOut" }, 3.5);
+      tl.to("#smart-roll-track", { y: -90, duration: 0.22, ease: "back.out(1.4)" }, 4.1);
+
+      // Title arrives per word (no translate), holds dead still, then leaves.
+      tl.fromTo("#smart-line-1", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0);
+      tl.fromTo("#smart-line-2", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.09);
+      tl.to(["#smart-line-1", "#smart-line-2", "#smart-source"], { opacity: 0, filter: "blur(8px)", duration: 0.24, ease: "power3.in" }, 6.3);
+
+      // Panels flatten and stack into the scoreboard rows of the next scene.
+      tl.to(["#smart-panel-a", "#smart-panel-c"], { opacity: 0, scale: 0.7, duration: 0.5, ease: "power3.in" }, 6.3);
+      tl.to("#smart-panel-b", { scaleY: 0.1, opacity: 0, duration: 0.5, ease: "power3.in" }, 6.45);
+
+      window.__timelines["smart"] = tl;
+    })();
+  </script>
+</template>

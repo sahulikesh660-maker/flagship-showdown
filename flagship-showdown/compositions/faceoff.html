@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: var(--color-ground); font-family: var(--font-body);
+    }
+    .bg { position: absolute; inset: 0; background: var(--color-ground); }
+    .strip {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, rgba(47,128,255,0) 0%, rgba(47,128,255,0.45) 50%, rgba(47,128,255,0) 100%);
+    }
+    #faceoff-strip-a { top: 880px; }
+    #faceoff-strip-b { top: 1680px; }
+    .floor-glow {
+      position: absolute; left: 80px; right: 80px; top: 900px; height: 900px;
+      background: radial-gradient(ellipse at 50% 60%, rgba(47,128,255,0.12) 0%, rgba(5,6,11,0) 70%);
+    }
+    .camera { position: absolute; inset: 0; perspective: 1400px; transform-style: preserve-3d; }
+    .phone { position: absolute; width: 360px; height: 740px; transform-style: preserve-3d; }
+    #faceoff-phone-a { left: 120px; top: 880px; }
+    #faceoff-phone-b { left: 960px; top: 880px; }
+    .frame {
+      position: absolute; inset: 0; border-radius: 96px; padding: 12px;
+      background: linear-gradient(135deg, #f5f8ff 0%, #8c97a6 35%, #e8eef7 55%, #5a6573 75%, #d6dee9 100%);
+      box-shadow: 0 24px 40px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.3);
+    }
+    .screen {
+      position: absolute; inset: 12px; border-radius: 84px; overflow: hidden;
+      background: linear-gradient(150deg, #0b1020 0%, #141d34 45%, #070a13 100%);
+    }
+    .spec { position: absolute; left: -45%; top: -20%; width: 95%; height: 160%;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.12) 48%, rgba(255,255,255,0) 66%); }
+    .island { position: absolute; left: 50%; top: 26px; width: 132px; height: 34px;
+      margin-left: -66px; border-radius: 20px; background: #04060c; }
+    .cam {
+      position: absolute; left: 26px; top: 26px; width: 152px; height: 152px; border-radius: 40px;
+      background: linear-gradient(135deg, #cfd8e4, #67727f 60%, #b9c4d1);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.5);
+    }
+    .lens {
+      position: absolute; width: 58px; height: 58px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 34%, #7fa9d8 0%, #1b2c44 38%, #05070d 72%);
+      border: 3px solid #aeb9c6;
+    }
+    .cam .lens:nth-child(1) { left: 12px; top: 12px; }
+    .cam .lens:nth-child(2) { left: 82px; top: 12px; }
+    .cam .lens:nth-child(3) { left: 12px; top: 82px; }
+    .flash { position: absolute; left: 88px; top: 88px; width: 44px; height: 44px;
+      border-radius: 50%; background: radial-gradient(circle, #fff6d8, #d9c78a 60%, #6b6346); }
+    .copy { position: absolute; left: 140px; right: 140px; top: 300px; text-align: center; }
+    .source { margin-top: 16px; font-size: 30px; font-weight: 500; letter-spacing: 0.06em; color: #9aa7b8; }
+    #faceoff-kicker { font-family: var(--font-body); font-size: 34px; font-weight: 700;
+      letter-spacing: 0.36em; color: var(--color-blue); }
+    .names { position: absolute; left: 0; right: 0; top: 1860px; display: flex;
+      justify-content: space-between; padding: 0 60px; }
+    .name { font-family: var(--font-display); font-weight: 900; font-size: 52px;
+      letter-spacing: -0.02em; color: var(--color-ink); text-shadow: 0 8px 24px rgba(0,0,0,0.7); }
+    #faceoff-name-b { color: var(--color-orange); }
+    .vignette { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(5,6,11,0) 56%, rgba(5,6,11,0.82) 100%); }
+  </style>
+  <div
+    id="root"
+    data-composition-id="faceoff"
+    data-width="1440"
+    data-height="2560"
+    data-composition-variables='[
+      {"id":"faceoff-kicker","type":"string","label":"Kicker","default":"FACE OFF"},
+      {"id":"faceoff-name-a","type":"string","label":"Left product","default":"iPhone 18 Pro Max"},
+      {"id":"faceoff-name-b","type":"string","label":"Right product","default":"OPPO Find X10 Pro Max"}
+    ]'
+  >
+    <div id="faceoff-bg" class="clip" data-start="0" data-duration="4" data-track-index="0">
+      <div class="bg"></div><div class="floor-glow"></div>
+      <div id="faceoff-strip-a" class="strip"></div><div id="faceoff-strip-b" class="strip"></div>
+    </div>
+
+    <div id="faceoff-world" class="clip" data-start="0" data-duration="4" data-track-index="1" data-layout-ignore>
+      <div id="faceoff-camera" class="camera">
+        <div id="faceoff-phone-a" class="phone">
+          <div class="frame"><div class="screen"><div class="spec"></div><div class="island"></div></div>
+            <div class="cam"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="flash"></span></div></div>
+        </div>
+        <div id="faceoff-phone-b" class="phone">
+          <div class="frame"><div class="screen"><div class="spec"></div><div class="island"></div></div>
+            <div class="cam"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="flash"></span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="faceoff-copy" class="clip" data-start="0" data-duration="4" data-track-index="2">
+      <div class="vignette" data-layout-ignore></div>
+      <div class="copy">
+        <div id="faceoff-kicker" data-var-text="faceoff-kicker">FACE OFF</div>
+        <div id="faceoff-source" class="source">Apple India / OPPO India · 26.11.26</div>
+      </div>
+      <div class="names">
+        <div id="faceoff-name-a" data-var-text="faceoff-name-a">iPhone 18 Pro Max</div>
+        <div id="faceoff-name-b" data-var-text="faceoff-name-b">OPPO Find X10 Pro Max</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Single continuous orbital camera.
+      tl.fromTo("#faceoff-camera",
+        { x: -68, y: 20, rotationY: -17, rotationX: 5, z: -220, scale: 0.95 },
+        { x: 68, y: -18, rotationY: 17, rotationX: -4, z: 300, scale: 1.05, duration: 4, ease: "power2.inOut" }, 0);
+
+      // Both phones rotate in 3D as the camera orbits.
+      tl.fromTo("#faceoff-phone-a",
+        { x: -40, y: 60, rotationY: -42, rotationX: 16, z: -120, scale: 0.86 },
+        { x: 20, y: -10, rotationY: 34, rotationX: -8, z: 180, scale: 1.04, duration: 4, ease: "power2.inOut" }, 0);
+      tl.fromTo("#faceoff-phone-b",
+        { x: 40, y: -60, rotationY: 42, rotationX: -16, z: -140, scale: 0.86 },
+        { x: -20, y: 10, rotationY: -34, rotationX: 8, z: 160, scale: 1.04, duration: 4, ease: "power2.inOut" }, 0);
+
+      // Camera modules separate into floating components, then reassemble.
+      const lensA = gsap.utils.toArray("#faceoff-phone-a .lens");
+      const lensB = gsap.utils.toArray("#faceoff-phone-b .lens");
+      const dirs = [[-150,-110],[150,-120],[-120,150]];
+      lensA.forEach(function (el, i) {
+        tl.fromTo(el, { x: 0, y: 0, z: 0, scale: 1, opacity: 1 },
+          { x: dirs[i][0], y: dirs[i][1], z: 220, scale: 1.35, duration: 0.7, ease: "power3.out" }, 1.2 + i * 0.08);
+        tl.to(el, { x: 0, y: 0, z: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 2.9);
+      });
+      lensB.forEach(function (el, i) {
+        tl.fromTo(el, { x: 0, y: 0, z: 0, scale: 1, opacity: 1 },
+          { x: -dirs[i][0], y: dirs[i][1], z: 200, scale: 1.3, duration: 0.7, ease: "power3.out" }, 1.3 + i * 0.08);
+        tl.to(el, { x: 0, y: 0, z: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 3.0);
+      });
+
+      // Varied title entrance: kicker wipes in, names pop with a spring, then hold still.
+      tl.fromTo("#faceoff-kicker", { opacity: 0, x: -120, scaleY: 0.4 },
+        { opacity: 1, x: 0, scaleY: 1, duration: 0.3, ease: "expo.out" }, 0.1);
+      tl.fromTo("#faceoff-name-a", { opacity: 0, x: -60, filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.4)" }, 0.55);
+      tl.fromTo("#faceoff-name-b", { opacity: 0, x: 60, filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.4)" }, 0.66);
+      tl.to(["#faceoff-kicker", "#faceoff-name-a", "#faceoff-name-b", "#faceoff-source"],
+        { opacity: 0, filter: "blur(8px)", duration: 0.24, ease: "power3.in" }, 3.56);
+
+      window.__timelines["faceoff"] = tl;
+    })();
+  </script>
+</template>

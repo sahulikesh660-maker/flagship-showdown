@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: var(--color-ground); font-family: var(--font-body); }
+    .bg { position: absolute; inset: 0; background: var(--color-ground); }
+    .glow { position: absolute; left: 180px; right: 180px; top: 760px; height: 1200px;
+      background: radial-gradient(circle at 50% 50%, rgba(47,128,255,0.15) 0%, rgba(5,6,11,0) 70%); }
+    .camera { position: absolute; inset: 0; perspective: 1400px; transform-style: preserve-3d; }
+    .cable { position: absolute; inset: 0; width: 1440px; height: 2560px; }
+    .cable path { fill: none; stroke: url(#cableGrad); stroke-width: 16; stroke-linecap: round;
+      stroke-dasharray: 2600; stroke-dashoffset: 2600; }
+    .battery { position: absolute; left: 570px; top: 880px; width: 300px; height: 560px;
+      transform-style: preserve-3d; }
+    .body { position: absolute; inset: 0; border-radius: 56px;
+      background: linear-gradient(135deg, #f5f8ff 0%, #8c97a6 34%, #e8eef7 55%, #5a6573 76%, #d6dee9 100%);
+      padding: 18px; box-shadow: 0 30px 50px rgba(0,0,0,0.6), inset 0 0 0 3px rgba(255,255,255,0.32); }
+    .inner { position: absolute; inset: 18px; border-radius: 40px; overflow: hidden;
+      background: linear-gradient(160deg, #0b1020, #121a2d 55%, #070a13); }
+    .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+      background: linear-gradient(0deg, #2f80ff 0%, #6fa9ff 60%, #c9e2ff 100%);
+      transform-origin: bottom center; opacity: 0.92; }
+    .terminal { position: absolute; left: 50%; top: -34px; width: 120px; height: 40px;
+      margin-left: -60px; border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #e8eef7, #67727f); }
+    .readout { position: absolute; left: 0; right: 0; top: 226px; text-align: center; }
+    #batt-value { font-family: var(--font-display); font-weight: 900; font-size: 46px; color: #ffffff;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.6); }
+    #batt-second { margin-top: 6px; font-size: 20px; font-weight: 600; color: #d8ecff; }
+    .source { margin-top: 16px; font-size: 30px; font-weight: 500; letter-spacing: 0.06em; color: #9aa7b8; }
+    .apple-claim { position: absolute; left: 160px; top: 1900px; width: 520px; }
+    #batt-apple { font-family: var(--font-display); font-weight: 900; font-size: 40px; color: var(--color-ink); }
+    .apple-claim .source { margin-top: 10px; }
+    .cap-label { margin-top: 8px; font-size: 24px; font-weight: 700; letter-spacing: 0.26em; color: #d8ecff; }
+    .copy { position: absolute; left: 160px; right: 160px; top: 320px; text-align: center; }
+    #batt-title { font-family: var(--font-display); font-weight: 900; font-size: 100px;
+      letter-spacing: -0.02em; color: var(--color-ink); text-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    #batt-tag { margin-top: 18px; font-size: 30px; font-weight: 700; letter-spacing: 0.3em; color: var(--color-blue); }
+    .vignette { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(5,6,11,0) 54%, rgba(5,6,11,0.82) 100%); }
+  </style>
+  <div
+    id="root"
+    data-composition-id="battery"
+    data-width="1440"
+    data-height="2560"
+    data-composition-variables='[
+      {"id":"batt-title","type":"string","label":"Title","default":"BATTERY KA BOSS?"},
+      {"id":"batt-tag","type":"string","label":"Tag","default":"ALL DAY POWER"},
+      {"id":"batt-value","type":"string","label":"OPPO capacity","default":"8000 mAh"},
+      {"id":"batt-second","type":"string","label":"91mobiles measured endurance","default":"91mobiles PCMark: 20h43m"},
+      {"id":"batt-apple","type":"string","label":"Apple claim (labelled)","default":"43h video — Apple claim"}
+    ]'
+  >
+    <div id="batt-bg" class="clip" data-start="0" data-duration="5" data-track-index="0"><div class="bg"></div><div class="glow"></div></div>
+
+    <div id="batt-world" class="clip" data-start="0" data-duration="5" data-track-index="1" data-layout-ignore>
+      <div id="batt-camera" class="camera">
+        <svg class="cable" viewBox="0 0 1440 2560" preserveAspectRatio="none">
+          <defs><linearGradient id="cableGrad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2f80ff"/><stop offset="100%" stop-color="#9cc4ff"/>
+          </linearGradient></defs>
+          <path id="batt-cable-path" d="M 120 2160 C 420 2160 470 1520 720 1520 C 970 1520 1010 1880 1320 1880"/>
+        </svg>
+        <div id="batt-apple-wrap" class="apple-claim">
+        <div id="batt-apple" data-var-text="batt-apple">43h video — Apple claim</div>
+        <div class="source">Apple India · 26.11.26 · CLAIM</div>
+      </div>
+      <div id="batt-body" class="battery">
+          <div class="terminal"></div>
+          <div class="body">
+            <div class="inner">
+              <div id="batt-fill" class="fill"></div>
+              <div class="readout"><div id="batt-value" data-var-text="batt-value">8000 mAh</div>
+                <div id="batt-second" data-var-text="batt-second">91mobiles PCMark: 20h43m</div>
+                <div class="cap-label">TYPICAL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="batt-copy" class="clip" data-start="0" data-duration="5" data-track-index="2">
+      <div class="vignette" data-layout-ignore></div>
+      <div class="copy">
+        <div id="batt-title" data-var-text="batt-title">BATTERY KA BOSS?</div>
+        <div id="batt-tag" data-var-text="batt-tag">ALL DAY POWER</div>
+        <div id="batt-source" class="source">8000 mAh: OPPO India · PCMark: 91mobiles · 26.11.26</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#batt-camera", { x: -40, y: 24, rotationY: -10, z: -300, scale: 0.94 },
+        { x: 40, y: -18, rotationY: 10, z: 320, scale: 1.08, duration: 5, ease: "power2.inOut" }, 0);
+
+      // Giant battery rises and turns in space.
+      tl.fromTo("#batt-body", { y: 260, rotationX: 26, rotationY: -30, scale: 0.62, opacity: 0.3 },
+        { y: 0, rotationX: -4, rotationY: 8, scale: 1.65, opacity: 1, duration: 1.6, ease: "expo.out" }, 0.1);
+
+      // Energy cable snakes in and charges the gauge.
+      tl.fromTo("#batt-cable-path", { strokeDashoffset: 2600 },
+        { strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut" }, 0.6);
+      tl.fromTo("#batt-fill", { scaleY: 0 }, { scaleY: 1, duration: 1.7, ease: "power2.inOut" }, 0.9);
+      tl.fromTo("#batt-value", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 1.5);
+      tl.fromTo("#batt-second", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 1.82);
+      tl.fromTo("#batt-apple-wrap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 2.2);
+
+      tl.fromTo("#batt-title", { opacity: 0, filter: "blur(9px)", y: -20 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power4.out" }, 0);
+      tl.fromTo("#batt-tag", { opacity: 0, x: 28 },
+        { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.24);
+      tl.to(["#batt-title", "#batt-tag", "#batt-source", "#batt-apple-wrap"], { opacity: 0, filter: "blur(8px)", duration: 0.24, ease: "power3.in" }, 4.5);
+
+      // Battery edge pushes past the frame to become the display glass.
+      tl.to("#batt-body", { scale: 3.4, rotationY: 26, opacity: 0, duration: 0.6, ease: "power3.in" }, 4.4);
+      tl.to("#batt-fill", { opacity: 0, duration: 0.35, ease: "power2.in" }, 4.5);
+
+      window.__timelines["battery"] = tl;
+    })();
+  </script>
+</template>

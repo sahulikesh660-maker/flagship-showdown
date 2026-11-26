@@ -1,0 +1,120 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: var(--color-ground); font-family: var(--font-body); }
+    .bg { position: absolute; inset: 0; background: var(--color-ground); }
+    .glow { position: absolute; left: 120px; right: 120px; top: 700px; height: 1400px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(47,128,255,0.16) 0%, rgba(5,6,11,0) 70%); }
+    .camera { position: absolute; inset: 0; perspective: 1400px; transform-style: preserve-3d; }
+    .phone { position: absolute; left: 540px; top: 920px; width: 360px; height: 740px;
+      transform-style: preserve-3d; }
+    .frame { position: absolute; inset: 0; border-radius: 96px; padding: 12px;
+      background: linear-gradient(135deg, #f5f8ff 0%, #8c97a6 35%, #e8eef7 55%, #5a6573 75%, #d6dee9 100%);
+      box-shadow: 0 24px 40px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.3); }
+    .screen { position: absolute; inset: 12px; border-radius: 84px; overflow: hidden;
+      background: linear-gradient(150deg, #0b1020 0%, #141d34 45%, #070a13 100%); }
+    .spec { position: absolute; left: -45%; top: -20%; width: 95%; height: 160%;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.12) 48%, rgba(255,255,255,0) 66%); }
+    .island { position: absolute; left: 50%; top: 26px; width: 132px; height: 34px;
+      margin-left: -66px; border-radius: 20px; background: #04060c; }
+    .cam { position: absolute; left: 26px; top: 26px; width: 152px; height: 152px; border-radius: 40px;
+      background: linear-gradient(135deg, #cfd8e4, #67727f 60%, #b9c4d1);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.5); }
+    .lens { position: absolute; width: 58px; height: 58px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 34%, #7fa9d8 0%, #1b2c44 38%, #05070d 72%); border: 3px solid #aeb9c6; }
+    .cam .lens:nth-child(1) { left: 12px; top: 12px; }
+    .cam .lens:nth-child(2) { left: 82px; top: 12px; }
+    .cam .lens:nth-child(3) { left: 12px; top: 82px; }
+    .flash { position: absolute; left: 88px; top: 88px; width: 44px; height: 44px;
+      border-radius: 50%; background: radial-gradient(circle, #fff6d8, #d9c78a 60%, #6b6346); }
+    .copy { position: absolute; left: 160px; right: 160px; top: 300px; text-align: center; }
+    #final-kicker { font-size: 30px; font-weight: 700; letter-spacing: 0.32em; color: var(--color-blue); }
+    #final-question { margin-top: 22px; font-family: var(--font-display); font-weight: 900; font-size: 84px;
+      letter-spacing: -0.02em; color: var(--color-ink); text-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    .ab { position: absolute; left: 0; right: 0; top: 1780px; display: flex; justify-content: space-between; padding: 0 210px; }
+    .badge { width: 130px; height: 130px; border-radius: 34px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 900; font-size: 72px; color: #05060b;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.55); }
+    #final-a { background: linear-gradient(135deg, #9cc4ff, #2f80ff); }
+    #final-b { background: linear-gradient(135deg, #ffc48f, #ff7a1a); }
+    .cta { position: absolute; left: 0; right: 0; top: 2080px; text-align: center; }
+    #final-cta { font-family: var(--font-display); font-weight: 900; font-size: 72px; color: var(--color-ink); }
+    #final-follow { margin-top: 20px; font-size: 28px; font-weight: 700; letter-spacing: 0.28em; color: var(--color-silver); }
+    .vignette { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(5,6,11,0) 54%, rgba(5,6,11,0.82) 100%); }
+  </style>
+  <div
+    id="root"
+    data-composition-id="final"
+    data-width="1440"
+    data-height="2560"
+    data-composition-variables='[
+      {"id":"final-kicker","type":"string","label":"Kicker","default":"SAB KUCH DEKH LIYA?"},
+      {"id":"final-question","type":"string","label":"Question","default":"YOUR PICK: IPHONE OR OPPO?"},
+      {"id":"final-cta","type":"string","label":"Call to action","default":"COMMENT A OR B"},
+      {"id":"final-follow","type":"string","label":"Follow prompt","default":"FOLLOW FOR REAL TECH COMPARISONS"}
+    ]'
+  >
+    <div id="final-bg" class="clip" data-start="0" data-duration="5" data-track-index="0"><div class="bg"></div><div class="glow"></div></div>
+
+    <div id="final-world" class="clip" data-start="0" data-duration="5" data-track-index="1" data-layout-ignore>
+      <div id="final-camera" class="camera">
+        <div id="final-phone-a" class="phone">
+          <div class="frame"><div class="screen"><div class="spec"></div><div class="island"></div></div>
+            <div class="cam"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="flash"></span></div></div>
+        </div>
+        <div id="final-phone-b" class="phone">
+          <div class="frame"><div class="screen"><div class="spec"></div><div class="island"></div></div>
+            <div class="cam"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="flash"></span></div></div>
+        </div>
+      </div>
+      <div class="ab"><div id="final-a" class="badge">A</div><div id="final-b" class="badge">B</div></div>
+    </div>
+
+    <div id="final-copy" class="clip" data-start="0" data-duration="5" data-track-index="2">
+      <div class="vignette" data-layout-ignore></div>
+      <div class="copy">
+        <div id="final-kicker" data-var-text="final-kicker">SAB KUCH DEKH LIYA?</div>
+        <div id="final-question" data-var-text="final-question">YOUR PICK: IPHONE OR OPPO?</div>
+      </div>
+      <div class="cta">
+        <div id="final-cta" data-var-text="final-cta">COMMENT A OR B</div>
+        <div id="final-follow" data-var-text="final-follow">FOLLOW FOR REAL TECH COMPARISONS</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous camera orbit for the full final beat.
+      tl.fromTo("#final-camera", { x: -48, y: 16, rotationY: -9, z: -260, scale: 0.96 },
+        { x: 48, y: -14, rotationY: 9, z: 300, scale: 1.06, duration: 5, ease: "power2.inOut" }, 0);
+
+      // Phones orbit each other, then split into two hero shots.
+      tl.fromTo("#final-phone-a", { x: -170, y: 40, rotationY: -40, rotationZ: -12, z: -120, scale: 0.8 },
+        { x: 0, y: -110, rotationY: 30, rotationZ: 8, z: 120, scale: 1, duration: 2.5, ease: "power2.inOut" }, 0);
+      tl.fromTo("#final-phone-b", { x: 170, y: -40, rotationY: 40, rotationZ: 12, z: -120, scale: 0.8 },
+        { x: 0, y: 110, rotationY: -30, rotationZ: -8, z: 120, scale: 1, duration: 2.5, ease: "power2.inOut" }, 0);
+      tl.to("#final-phone-a", { x: -340, y: 0, rotationY: 0, rotationZ: 0, z: 200, scale: 1.28, duration: 1.3, ease: "expo.out" }, 2.5);
+      tl.to("#final-phone-b", { x: 340, y: 0, rotationY: 0, rotationZ: 0, z: 200, scale: 1.28, duration: 1.3, ease: "expo.out" }, 2.5);
+
+      // Copy: immediate bold question, CTAs land on the split, then hold to the end.
+      tl.fromTo("#final-kicker", { opacity: 1, filter: "blur(7px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0);
+      tl.fromTo("#final-question", { opacity: 0, filter: "blur(10px)", scale: 1.05 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "power4.out" }, 0.1);
+      tl.fromTo("#final-a", { opacity: 0, scale: 0.3, rotation: -20 },
+        { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)" }, 2.9);
+      tl.fromTo("#final-b", { opacity: 0, scale: 0.3, rotation: 20 },
+        { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)" }, 3.05);
+      tl.fromTo("#final-cta", { opacity: 0, y: 30, filter: "blur(8px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 3.1);
+      tl.fromTo("#final-follow", { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 3.35);
+
+      window.__timelines["final"] = tl;
+    })();
+  </script>
+</template>

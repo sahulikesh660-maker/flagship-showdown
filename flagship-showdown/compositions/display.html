@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: var(--color-ground); font-family: var(--font-body); }
+    .bg { position: absolute; inset: 0; background: var(--color-ground); }
+    .studio-line { position: absolute; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, rgba(199,208,220,0) 0%, rgba(199,208,220,0.5) 50%, rgba(199,208,220,0) 100%); }
+    #dsp-line-a { top: 620px; }
+    #dsp-line-b { top: 2040px; }
+    .camera { position: absolute; inset: 0; perspective: 1400px; transform-style: preserve-3d; }
+    .glass { position: absolute; left: 150px; top: 720px; width: 1140px; height: 1180px;
+      border-radius: 88px; overflow: hidden; transform-style: preserve-3d;
+      background: linear-gradient(150deg, #0a0f1c 0%, #121b30 42%, #070a13 100%);
+      border: 2px solid rgba(199,208,220,0.45);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.65), inset 0 0 0 12px rgba(255,255,255,0.04); }
+    .sweep { position: absolute; left: -700px; top: -20%; width: 620px; height: 150%;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%); }
+    .micro { position: absolute; left: 90px; top: 90px; right: 90px; bottom: 90px;
+      border-radius: 40px; border: 1px solid rgba(199,208,220,0.12); }
+    .micro-line { position: absolute; height: 1px; left: 0; right: 0; background: rgba(199,208,220,0.09); }
+    .micro-line:nth-child(1) { top: 25%; }
+    .micro-line:nth-child(2) { top: 50%; }
+    .micro-line:nth-child(3) { top: 75%; }
+    .gauge { position: absolute; top: 2080px; width: 150px; height: 150px; border-radius: 50%;
+      background: conic-gradient(from 0deg, #2f80ff 0deg, #9cc4ff var(--arc-end, 220deg), rgba(199,208,220,0.12) var(--arc-end, 220deg));
+    }
+    .gauge::after { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: var(--color-ground); }
+    #dsp-gauge-a { left: 380px; }
+    #dsp-gauge-b { right: 380px; }
+    .gauge-label { position: absolute; top: 2250px; width: 360px; text-align: center;
+      font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: var(--color-silver); }
+    #dsp-label-a { left: 270px; }
+    #dsp-label-b { right: 270px; }
+    .copy { position: absolute; left: 160px; right: 160px; top: 300px; text-align: center; }
+    .source { margin-top: 16px; font-size: 30px; font-weight: 500; letter-spacing: 0.06em; color: #9aa7b8; }
+    #dsp-title { font-family: var(--font-display); font-weight: 900; font-size: 92px;
+      letter-spacing: -0.02em; color: var(--color-ink); text-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    #dsp-tag { margin-top: 18px; font-size: 30px; font-weight: 700; letter-spacing: 0.3em; color: var(--color-blue); }
+    .vignette { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(5,6,11,0) 54%, rgba(5,6,11,0.82) 100%); }
+  </style>
+  <div
+    id="root"
+    data-composition-id="display"
+    data-width="1440"
+    data-height="2560"
+    data-composition-variables='[
+      {"id":"dsp-title","type":"string","label":"Title","default":"PREMIUM FEEL"},
+      {"id":"dsp-tag","type":"string","label":"Tag","default":"6.78″ 120Hz vs 6.9″ 120Hz"},
+      {"id":"dsp-label-a","type":"string","label":"Left indicator","default":"APPLE · 3000 NITS PEAK"},
+      {"id":"dsp-label-b","type":"string","label":"Right indicator","default":"OPPO · 2000 NITS HBM"}
+    ]'
+  >
+    <div id="dsp-bg" class="clip" data-start="0" data-duration="5" data-track-index="0">
+      <div class="bg"></div><div id="dsp-line-a" class="studio-line"></div><div id="dsp-line-b" class="studio-line"></div>
+    </div>
+
+    <div id="dsp-world" class="clip" data-start="0" data-duration="5" data-track-index="1" data-layout-ignore>
+      <div id="dsp-camera" class="camera">
+        <div id="dsp-glass" class="glass">
+          <div id="dsp-sweep" class="sweep"></div>
+          <div class="micro"><div class="micro-line"></div><div class="micro-line"></div><div class="micro-line"></div></div>
+        </div>
+      </div>
+      <div id="dsp-gauge-a" class="gauge"></div><div id="dsp-gauge-b" class="gauge"></div>
+      <div id="dsp-label-a" class="gauge-label" data-var-text="dsp-label-a">APPLE · 3000 NITS PEAK</div>
+      <div id="dsp-label-b" class="gauge-label" data-var-text="dsp-label-b">OPPO · 2000 NITS HBM</div>
+    </div>
+
+    <div id="dsp-copy" class="clip" data-start="0" data-duration="5" data-track-index="2">
+      <div class="vignette" data-layout-ignore></div>
+      <div class="copy">
+        <div id="dsp-title" data-var-text="dsp-title">PREMIUM FEEL</div>
+        <div id="dsp-tag" data-var-text="dsp-tag">6.78″ 120Hz vs 6.9″ 120Hz</div>
+        <div id="dsp-source" class="source">Apple India / OPPO India · 26.11.26</div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Macro push across the glass surface.
+      tl.fromTo("#dsp-camera", { x: -80, y: 20, rotationY: -7, z: -360, scale: 1.05 },
+        { x: 80, y: -14, rotationY: 7, z: 360, scale: 1.16, duration: 5, ease: "power2.inOut" }, 0);
+      tl.fromTo("#dsp-glass", { rotationY: -18, rotationX: 10, scale: 0.92 },
+        { rotationY: 14, rotationX: -6, scale: 1.06, duration: 3.2, ease: "power2.inOut" }, 0);
+
+      // Specular sweep travels across the glass.
+      tl.fromTo("#dsp-sweep", { x: 0 }, { x: 2400, duration: 2.2, ease: "power2.inOut" }, 0.5);
+
+      // Brightness / refresh arcs sweep, with no figures shown.
+      tl.fromTo("#dsp-gauge-a", { rotation: -90, opacity: 0.3 }, { rotation: 40, opacity: 1, duration: 1.5, ease: "power2.out" }, 0.8);
+      tl.fromTo("#dsp-gauge-b", { rotation: -90, opacity: 0.3 }, { rotation: 90, opacity: 1, duration: 1.5, ease: "power2.out" }, 0.95);
+      tl.fromTo(["#dsp-label-a", "#dsp-label-b", "#dsp-gauge-a", "#dsp-gauge-b"],
+        { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.1, ease: "expo.out" }, 1.1);
+
+      tl.fromTo("#dsp-title", { opacity: 0, filter: "blur(9px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+      tl.fromTo("#dsp-tag", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 0.2);
+      tl.to(["#dsp-title", "#dsp-tag", "#dsp-label-a", "#dsp-label-b", "#dsp-gauge-a", "#dsp-gauge-b", "#dsp-source"],
+        { opacity: 0, filter: "blur(8px)", duration: 0.24, ease: "power3.in" }, 4.5);
+
+      // Glass flips forward to become an abstract UI panel in the next world.
+      tl.to("#dsp-glass", { rotationY: 92, scale: 1.5, opacity: 0, duration: 0.6, ease: "power3.in" }, 4.4);
+
+      window.__timelines["display"] = tl;
+    })();
+  </script>
+</template>
