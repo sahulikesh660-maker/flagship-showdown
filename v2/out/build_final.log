@@ -1,0 +1,60 @@
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 0.0 4.25 --scale 1.0 --out out/chunk_00.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/128  1.4s elapsed
+done in 36.4s -> out/chunk_00.mp4 (4484746 bytes, exit 0)
+CHUNK 1/10 done in 37s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 4.25 9.52 --scale 1.0 --out out/chunk_01.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/158  1.3s elapsed
+frame 150/158  36.0s elapsed
+done in 43.7s -> out/chunk_01.mp4 (4873685 bytes, exit 0)
+CHUNK 2/10 done in 82s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 9.52 16.05 --scale 1.0 --out out/chunk_02.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/196  1.4s elapsed
+frame 150/196  35.9s elapsed
+done in 51.4s -> out/chunk_02.mp4 (5168117 bytes, exit 0)
+CHUNK 3/10 done in 135s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 16.05 21.22 --scale 1.0 --out out/chunk_03.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/155  1.2s elapsed
+frame 150/155  35.7s elapsed
+done in 44.5s -> out/chunk_03.mp4 (4846786 bytes, exit 0)
+CHUNK 4/10 done in 181s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 21.22 27.63 --scale 1.0 --out out/chunk_04.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/192  1.2s elapsed
+frame 150/192  40.6s elapsed
+done in 59.5s -> out/chunk_04.mp4 (6043683 bytes, exit 0)
+CHUNK 5/10 done in 242s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 27.63 30.75 --scale 1.0 --out out/chunk_05.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/94  4.4s elapsed
+done in 43.3s -> out/chunk_05.mp4 (3258802 bytes, exit 0)
+CHUNK 6/10 done in 287s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 30.75 36.81 --scale 1.0 --out out/chunk_06.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/182  1.3s elapsed
+frame 150/182  35.7s elapsed
+done in 52.2s -> out/chunk_06.mp4 (5792114 bytes, exit 0)
+CHUNK 7/10 done in 341s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 36.81 40.78 --scale 1.0 --out out/chunk_07.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/119  1.3s elapsed
+done in 33.2s -> out/chunk_07.mp4 (4032908 bytes, exit 0)
+CHUNK 8/10 done in 375s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 40.78 44.47 --scale 1.0 --out out/chunk_08.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/111  0.9s elapsed
+done in 33.5s -> out/chunk_08.mp4 (3919274 bytes, exit 0)
+CHUNK 9/10 done in 410s
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --clip 44.47 48.0 --scale 1.0 --out out/chunk_09.mp4
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/106  1.8s elapsed
+done in 34.2s -> out/chunk_09.mp4 (3784650 bytes, exit 0)
+CHUNK 10/10 done in 446s
+RUN ffmpeg -y -hide_banner -loglevel warning -f concat -safe 0 -i out/concat.txt -c copy out/video_only.mp4
+RUN /data/user/0/ai.antigem/files/usr/bin/python3 render_v2.py --mux out/video_only.mp4 --out out/flagship-showdown-v2.mp4
+muxing: ffmpeg -y -hide_banner -loglevel warning -i ...
+mux exit=0 -> out/flagship-showdown-v2.mp4
+BUILD COMPLETE in 460s

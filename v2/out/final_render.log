@@ -1,0 +1,5 @@
+ffmpeg: ffmpeg -y -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r ...
+frame 0/1440  1.2s elapsed
+frame 150/1440  31.9s elapsed
+frame 300/1440  56.5s elapsed
+frame 450/1440  91.0s elapsed
